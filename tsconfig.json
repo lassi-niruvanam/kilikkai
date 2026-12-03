@@ -1,0 +1,13 @@
+{
+  "extends": "aegir/src/config/tsconfig.aegir.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "விநியோகம்",
+    "target": "esnext",
+    "module": "nodenext",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true
+  },
+  "include": ["மூலம்", "சோதனைகள்", "மூலம்/**/*.json"]
+}

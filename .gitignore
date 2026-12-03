@@ -1,0 +1,6 @@
+மூலம்/தகவல்கள்.json
+node_modules
+.npmrc
+*.tsbuildinfo
+.coverage/
+விநியோகம்/

@@ -1,0 +1,60 @@
+{
+  "name": "@lassi-js/kilikkai",
+  "version": "0.0.1",
+  "description": "",
+  "main": "விநியோகம்/குறியீட்டு.js",
+  "scripts": {
+    "nettoyer": "rimraf விநியோகம்",
+    "compiler": "pnpm versioner && pnpm nettoyer && pnpm tsc -p tsconfig.json",
+    "compiler:prod": "pnpm versioner && pnpm formatter && pnpm nettoyer && pnpm tsc -p tsconfig.build.json",
+    "test:node": "pnpm compiler && pnpm test:node:sans-compiler",
+    "test:node:sans-compiler": "pnpm aegir test -t node -f \"விநியோகம்/சோதனைகள்/**/*.சோதனை.js\" --cov -- --exit",
+    "test:déno": "pnpm compiler && pnpm test:déno:sans-compiler",
+    "test:déno:sans-compiler": "pnpm aegir test -t deno -f \"விநியோகம்/சோதனைகள்/**/*.சோதனை.js\" --cov -- --exit",
+    "test:navig": "pnpm compiler && pnpm test:navig:sans-compiler",
+    "test:navig:sans-compiler": "pnpm aegir test -t browser -f \"விநியோகம்/சோதனைகள்/**/*.சோதனை.js\" --cov",
+    "test:électron-principal": "pnpm compiler && pnpm test:électron-principal:sans-compiler",
+    "test:électron-principal:sans-compiler": "pnpm aegir test -t electron-main -f \"விநியோகம்/சோதனைகள்/**/*.சோதனை.js\" --cov",
+    "test:électron-rendu": "pnpm compiler && pnpm test:électron-rendu:sans-compiler",
+    "test:électron-rendu:sans-compiler": "pnpm aegir test -t electron-renderer -f \"விநியோகம்/சோதனைகள்/**/*.சோதனை.js\" --cov",
+    "test": "pnpm compiler && pnpm test:node:sans-compiler && pnpm test:navig:sans-compiler",
+    "formatter": "pnpm prettier --ignore-path .gitignore --write \"**/*.+(js|ts|json)\" && pnpm eslint . --fix",
+    "publier": "pnpm test && pnpm compiler:prod && (git commit -a -m 'version' || true) && pnpm stage publish --access public",
+    "versioner": "pnpm genversion  --es6 --semi மூலம்/புதிப்பிப்பு.ts"
+  },
+  "keywords": [],
+  "author": "Julien Malard-Adam",
+  "license": "AGPL-3.0-only",
+  "bugs": {
+    "url": "https://github.com/julienmalard/nuchabal/issues"
+  },
+  "homepage": "https://github.com/julienmalard/nuchabal#readme",
+  "type": "module",
+  "devDependencies": {
+    "@constl/ipa": "^2.0.6",
+    "@constl/utils-tests": "^2.3.4",
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "aegir": "^48.2.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "genversion": "^3.2.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "@constl/interface": "^1.1.0",
+    "@lassi-js/kili": "^1.0.1",
+    "ennikkai": "^3.1.0",
+    "nuchabal": "^4.1.0"
+  }
+}
