@@ -5,7 +5,7 @@ import importPlugin from "eslint-plugin-import";
 
 export default [
   {
-    ignores: ["**/dist/**"],
+    ignores: ["**/விநியோகம்/**"],
   },
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.typescript,
@@ -46,7 +46,7 @@ export default [
         sourceType: "module",
       },
     },
-    ignores: ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
+    ignores: ["**/node_modules/**", "**/விநியோகம்/**", "**/coverage/**"],
     rules: {
       "@typescript-eslint/consistent-type-imports": "warn",
       "@typescript-eslint/no-non-null-assertion": "off",
