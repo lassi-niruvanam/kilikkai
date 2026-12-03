@@ -39,11 +39,11 @@ describe("கிளிக்கை", function () {
     const முறைமைகள் = await obtenir<string[]>(({ si }) =>
       asn(
         என்_கிளிக்கை.முறைமைகளை_பின்பற்று({
-          செ: si((x) => {console.log(x); return !!x?.includes("புதிய முறைமை")}),
+          செ: si((x) => !!x?.includes("புதிய முறைமை")),
         }),
       ),
     );
-    console.log("ici 2")
+
     expect(முறைமைகள்).to.include("புதிய முறைமை");
   });
 });
